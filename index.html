@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      // Catch and suppress errors from browser extensions injected into the page
+      window.addEventListener('error', function(event) {
+        if (event.message && (
+          event.message.indexOf('browser extension') !== -1 ||
+          event.message.indexOf('extension') !== -1
+        )) {
+          console.warn('Suppressed external extension error:', event.message);
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function(event) {
+        if (event.reason && event.reason.message && (
+          event.reason.message.indexOf('browser extension') !== -1 ||
+          event.reason.message.indexOf('extension') !== -1
+        )) {
+          console.warn('Suppressed external extension rejection:', event.reason.message);
+          event.preventDefault();
+          event.stopPropagation();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

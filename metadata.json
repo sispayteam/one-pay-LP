@@ -1,0 +1,6 @@
+{
+  "name": "VoucherFlow Mobile App",
+  "description": "On-the-go mobile POS application and digital key distribution pipeline designed for smartphones and tablets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
